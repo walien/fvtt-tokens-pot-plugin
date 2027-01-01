@@ -1,35 +1,35 @@
-# Pot de jetons (Foundry VTT v14)
+# fvtt-tokens-pot-plugin (Foundry VTT v14)
 
-Tirage sans remise de jetons de 1 à 20, avec un pot et une défausse par personnage.
+Draw chips numbered 1 to 20 without replacement. Each character has their own pot and discard pot.
 
 ## Installation
-Dans Foundry : Modules complémentaires > Installer un module, puis coller l'URL du manifeste :
+In Foundry: Add-on Modules > Install Module, then paste the manifest URL:
 
-`https://github.com/<utilisateur>/<depot>/releases/latest/download/module.json`
+`https://github.com/walien/fvtt-tokens-pot-plugin/releases/latest/download/module.json`
 
-Installation manuelle : dézipper `module.zip` (page Releases) dans `{userData}/Data/modules/pot-de-jetons/`.
+Manual install: unzip `module.zip` (Releases page) into `{userData}/Data/modules/fvtt-tokens-pot-plugin/`.
 
-## Publier une version
+## Publishing a version
 ```
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.1.0
+git push origin v1.1.0
 ```
-GitHub Actions lance les tests, remplit la version et les URL du manifeste, puis crée la release.
+GitHub Actions runs the tests, fills in the manifest version and URLs, then creates the release.
 
-## Commandes
-| Commande | Effet |
+## Commands
+| Command | Effect |
 |---|---|
-| `/pot` | Tire pour le token sélectionné, sinon pour le personnage du joueur |
-| `/pot +5` | Ajoute un modificateur |
-| `/pot mj` | Résultat visible par le MJ et le tireur seulement |
-| `/pot reset` | MJ : réinitialise le pot du token sélectionné |
-| `/pot reset tous` | MJ : réinitialise tous les pots |
-| `/pot gestion` | MJ : ouvre la fenêtre des pots |
+| `/pot` | Draws for the selected token, or for the player's assigned character |
+| `/pot +5` | Adds a modifier |
+| `/pot gm` | Result visible only to the GM and the user who drew |
+| `/pot reset` | GM: resets the selected token's pot |
+| `/pot reset all` | GM: resets every pot |
+| `/pot manage` | GM: opens the pots window |
 
-Macro script : `game.modules.get("pot-de-jetons").api.draw({ modifier: 5 })`
+Script macro: `game.modules.get("fvtt-tokens-pot-plugin").api.draw({ modifier: 5 })`
 
-## Sécurité
-Les pots sont dans un réglage de portée `world`, modifiable par le MJ seulement. Le joueur envoie une demande, le client du MJ actif vérifie ses droits, tire et publie la carte. Un MJ doit donc être connecté. Les pots restent lisibles depuis la console d'un joueur.
+## Security
+Pots are stored in a `world`-scoped setting that only the GM can modify. The player sends a request; the active GM's client checks permissions, draws and posts the card. A GM must therefore be connected. Pots can still be read from a player's browser console.
 
 ## Tests
-`npm test` (logique pure, sans Foundry).
+`npm test` (pure logic, no Foundry needed).

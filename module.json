@@ -1,8 +1,8 @@
 {
-  "id": "pot-de-jetons",
-  "title": "Pot de jetons",
-  "description": "Tirage sans remise de jetons de 1 à 20. Chaque personnage a son pot et sa défausse. Commande : /pot",
-  "version": "1.0.0",
+  "id": "fvtt-tokens-pot-plugin",
+  "title": "fvtt-tokens-pot-plugin",
+  "description": "Draw chips numbered 1 to 20 without replacement. Each character has their own pot and discard pot. Command: /pot",
+  "version": "1.1.0",
   "authors": [{ "name": "Elian" }],
   "compatibility": { "minimum": "14" },
   "socket": true,

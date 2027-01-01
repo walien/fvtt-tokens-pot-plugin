@@ -1,9 +1,9 @@
-/** Prépare dist/module : node tools/build.mjs <version> <https://github.com/user/repo> */
+/** Builds dist/module: node tools/build.mjs <version> <https://github.com/user/repo> */
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const [version, url] = process.argv.slice(2);
 if (!/^\d+\.\d+\.\d+$/.test(version ?? "") || !url?.startsWith("https://")) {
-  console.error("Usage : node tools/build.mjs 1.0.0 https://github.com/user/repo");
+  console.error("Usage: node tools/build.mjs 1.0.0 https://github.com/user/repo");
   process.exit(1);
 }
 const manifest = {

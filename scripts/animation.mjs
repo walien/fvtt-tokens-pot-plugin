@@ -15,15 +15,15 @@ let uid = 0;
 export const canAnimate = () =>
   !document.hidden && waiting < 3 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Les animations se suivent, elles ne se superposent pas. */
+/** Animations play one after another, never on top of each other. */
 export function playDraw(data) {
   waiting++;
   const run = queue.then(() => Promise.race([
     animate(data),
     new Promise((r) => setTimeout(r, 6000))
-  ])).catch((e) => console.error("pot-de-jetons |", e)).finally(() => {
+  ])).catch((e) => console.error("fvtt-tokens-pot-plugin |", e)).finally(() => {
     waiting--;
-    document.querySelectorAll(".pdj-overlay").forEach((n) => n.remove());
+    document.querySelectorAll(".tpot-overlay").forEach((n) => n.remove());
   });
   queue = run;
   return run;
@@ -32,36 +32,36 @@ export function playDraw(data) {
 async function animate({ value, name }) {
   const n = ++uid;
   const el = document.createElement("div");
-  el.className = `pdj-overlay${value === 20 ? " pdj-max" : value === 1 ? " pdj-min" : ""}`;
-  el.innerHTML = `<div class="pdj-stage">
-    <div class="pdj-name"></div>
-    <div class="pdj-pot pdj-source pdj-back">${POT("", "back")}</div>
-    <div class="pdj-pot pdj-discard pdj-back">${POT("", "back")}</div>
-    <div class="pdj-glow"></div>
-    <div class="pdj-token"><div class="pdj-coin"><div class="pdj-face pdj-verso">?</div><div class="pdj-face pdj-recto">${Number(value)}</div></div></div>
-    <div class="pdj-pot pdj-source pdj-front">${POT(`pdjA${n}`, "front")}</div>
-    <div class="pdj-pot pdj-discard pdj-front">${POT(`pdjB${n}`, "front")}</div>
+  el.className = `tpot-overlay${value === 20 ? " tpot-max" : value === 1 ? " tpot-min" : ""}`;
+  el.innerHTML = `<div class="tpot-stage">
+    <div class="tpot-name"></div>
+    <div class="tpot-pot tpot-source tpot-back">${POT("", "back")}</div>
+    <div class="tpot-pot tpot-discard tpot-back">${POT("", "back")}</div>
+    <div class="tpot-glow"></div>
+    <div class="tpot-token"><div class="tpot-coin"><div class="tpot-face tpot-verso">?</div><div class="tpot-face tpot-recto">${Number(value)}</div></div></div>
+    <div class="tpot-pot tpot-source tpot-front">${POT(`tpotA${n}`, "front")}</div>
+    <div class="tpot-pot tpot-discard tpot-front">${POT(`tpotB${n}`, "front")}</div>
   </div>`;
-  el.querySelector(".pdj-name").textContent = name;
+  el.querySelector(".tpot-name").textContent = name;
   document.body.append(el);
   const $ = (s) => el.querySelector(s);
   const go = (node, frames, opts) => node.animate(frames, { fill: "forwards", easing: "ease-in-out", ...opts }).finished;
-  const token = $(".pdj-token");
-  const coin = $(".pdj-coin");
+  const token = $(".tpot-token");
+  const coin = $(".tpot-coin");
   const at = (x, y, s) => ({ transform: `translate(${x}px, ${y}px) scale(${s})` });
 
   await go(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
-  await Promise.all([...el.querySelectorAll(".pdj-source")].map((p) => go(p,
+  await Promise.all([...el.querySelectorAll(".tpot-source")].map((p) => go(p,
     [0, -7, 6, -6, 7, -4, 3, 0].map((d) => ({ transform: `rotate(${d}deg)` })), { duration: 650 })));
-  // Le jeton sort du pot, se retourne et s'agrandit au centre.
+  // The chip leaves the pot, flips and grows at the centre.
   await Promise.all([
     go(token, [at(-170, 110, 0.7), { ...at(-165, -60, 0.9), offset: 0.4 }, at(0, -50, 1.9)], { duration: 950 }),
     go(coin, [{ transform: "rotateY(0deg)" }, { transform: "rotateY(900deg)" }], { duration: 950, easing: "ease-out" })
   ]);
-  go($(".pdj-glow"), [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)" }], { duration: 250 });
+  go($(".tpot-glow"), [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)" }], { duration: 250 });
   await new Promise((r) => setTimeout(r, 1000));
-  go($(".pdj-glow"), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
-  // Puis il tombe dans la défausse.
+  go($(".tpot-glow"), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+  // Then it drops into the discard pot.
   await go(token, [at(0, -50, 1.9), { ...at(165, -75, 0.9), offset: 0.6 }, at(170, 110, 0.7)], { duration: 600 });
   await go(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
 }
