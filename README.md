@@ -36,8 +36,9 @@ Pots are stored in a `world`-scoped setting that only the GM can modify. The pla
 
 ## Demo
 
-Left side : GM screen
-Right side : Player screen
+Screens
+- Left side : GM screen
+- Right side : Player screen
 
 https://github.com/user-attachments/assets/20150dff-350d-4371-9661-d9f902d997f9
 
