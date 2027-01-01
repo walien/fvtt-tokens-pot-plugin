@@ -33,3 +33,12 @@ Pots are stored in a `world`-scoped setting that only the GM can modify. The pla
 
 ## Tests
 `npm test` (pure logic, no Foundry needed).
+
+## Demo
+
+https://github.com/user-attachments/assets/20150dff-350d-4371-9661-d9f902d997f9
+
+
+
+
+
